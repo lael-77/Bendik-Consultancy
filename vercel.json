@@ -1,7 +1,20 @@
 {
-  "rewrites": [
-    { "source": "/api/:path*", "destination": "https://bendik-consultancy-main.vercel.app/api/:path*" },
-    { "source": "/Admin", "destination": "/Admin/index.html" },
-    { "source": "/admin", "destination": "/Admin/index.html" }
+  "builds": [
+    { "src": "*.html", "use": "@vercel/static" },
+    { "src": "Admin/**", "use": "@vercel/static" },
+    { "src": "assets/**", "use": "@vercel/static" },
+    { "src": "*.css", "use": "@vercel/static" },
+    { "src": "*.js", "use": "@vercel/static" },
+    { "src": "*.jpg", "use": "@vercel/static" },
+    { "src": "*.jpeg", "use": "@vercel/static" },
+    { "src": "*.png", "use": "@vercel/static" },
+    { "src": "*.svg", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/api/(.*)", "dest": "https://bendik-consultancy-main.vercel.app/api/$1" },
+    { "handle": "filesystem" },
+    { "src": "/Admin", "dest": "/Admin/index.html" },
+    { "src": "/admin", "dest": "/Admin/index.html" },
+    { "src": "/(.*)", "dest": "/index.html" }
   ]
 }
