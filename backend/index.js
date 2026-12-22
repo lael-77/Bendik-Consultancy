@@ -2,25 +2,56 @@ const express = require('express');
 const bodyParser = require('body-parser');
 const morgan = require('morgan');
 const cors = require('cors');
-const mysql = require('mysql2/promise');
+const { Pool } = require('pg');
 require('dotenv').config();
 
 const app = express();
 const PORT = process.env.PORT || 3001;
 const useDatabaseSsl = process.env.DB_SSL === 'true';
 
-// MySQL connection pool
-const db = mysql.createPool({
-    host: process.env.DB_HOST || 'localhost',
-    user: process.env.DB_USER || 'root',
-    password: process.env.DB_PASSWORD || '',
-    database: process.env.DB_NAME || 'diez',
-    port: process.env.DB_PORT || 3306,
-    ssl: useDatabaseSsl ? { rejectUnauthorized: false } : false,
-    waitForConnections: true,
-    connectionLimit: 10,
-    queueLimit: 0
-});
+function convertMysqlQuery(sql, params = []) {
+    let index = 0;
+    let converted = sql.replace(/`([^`]+)`/g, '"$1"');
+    converted = converted.replace(/\?/g, () => `$${++index}`);
+    return { sql: converted, params };
+}
+
+const pool = process.env.DATABASE_URL
+    ? new Pool({
+        connectionString: process.env.DATABASE_URL,
+        ssl: { rejectUnauthorized: false }
+    })
+    : null;
+
+async function postgresQuery(sql, params = []) {
+    if (!pool) {
+        throw new Error('DATABASE_URL is not configured');
+    }
+    const converted = convertMysqlQuery(sql, params);
+    const trimmed = converted.sql.trim();
+    let querySql = converted.sql;
+    if (/^INSERT\s+INTO/i.test(trimmed) && !/\bRETURNING\b/i.test(trimmed)) {
+        querySql = `${converted.sql.replace(/;\s*$/, '')} RETURNING id`;
+    }
+    const result = await pool.query(querySql, converted.params);
+
+    if (/^SELECT|^WITH/i.test(trimmed)) {
+        return [result.rows, result];
+    }
+
+    return [{
+        insertId: result.rows[0]?.id ?? null,
+        affectedRows: result.rowCount ?? 0
+    }, result];
+}
+
+const db = {
+    query: postgresQuery,
+    getConnection: async () => ({
+        query: postgresQuery,
+        release: () => {}
+    })
+};
 
 // Test database connection
 db.getConnection()
