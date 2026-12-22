@@ -436,7 +436,7 @@
             loginBtn.classList.add('loading');
             loginBtn.disabled = true;
 
-            fetch('https://bendik-pharmacy-consultancy.onrender.com/api/admin/login', {
+            fetch('/api/admin/login', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email, password })

@@ -2928,7 +2928,7 @@ enable-ga="false"
         // Fetch and display announcements
         async function loadAnnouncements() {
             try {
-                const response = await fetch('https://bendik-pharmacy-consultancy.onrender.com/api/announcements/active');
+                const response = await fetch('/api/announcements/active');
                 if (!response.ok) {
                     console.log('No active announcements');
                     return;

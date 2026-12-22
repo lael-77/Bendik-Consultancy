@@ -2748,7 +2748,7 @@
 
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch(`https://bendik-pharmacy-consultancy.onrender.com/api/${cfg.endpoint}/${normalizedId}`, {
+                const res = await fetch(`/api/${cfg.endpoint}/${normalizedId}`, {
                     method: 'DELETE',
                     headers: { 'Authorization': 'Bearer ' + token }
                 });
@@ -2806,7 +2806,7 @@
         // Fetch and render client requests
         async function fetchClientRequests() {
             try {
-                const res = await fetch('https://bendik-pharmacy-consultancy.onrender.com/api/client-requests', {
+                const res = await fetch('/api/client-requests', {
                     headers: { 'Authorization': 'Bearer ' + token }
                 });
                 if (res.status === 401) {
@@ -2848,7 +2848,7 @@
         // Fetch and render pharmacy purchase requests
         async function fetchPharmacyPurchaseRequests() {
             try {
-                const res = await fetch('https://bendik-pharmacy-consultancy.onrender.com/api/pharmacy-purchase-requests', {
+                const res = await fetch('/api/pharmacy-purchase-requests', {
                     headers: { 'Authorization': 'Bearer ' + token }
                 });
                 if (res.status === 401) {
@@ -2887,7 +2887,7 @@
         // Fetch and render pharmacy sale requests
         async function fetchPharmacySaleRequests() {
             try {
-                const res = await fetch('https://bendik-pharmacy-consultancy.onrender.com/api/pharmacy-sale-requests', {
+                const res = await fetch('/api/pharmacy-sale-requests', {
                     headers: { 'Authorization': 'Bearer ' + token }
                 });
                 if (res.status === 401) {
@@ -2926,7 +2926,7 @@
         // Fetch and render job applications
         async function fetchJobApplications() {
             try {
-                const res = await fetch('https://bendik-pharmacy-consultancy.onrender.com/api/job-applications', {
+                const res = await fetch('/api/job-applications', {
                     headers: { 'Authorization': 'Bearer ' + token }
                 });
                 if (res.status === 401) {
@@ -2965,7 +2965,7 @@
         // Fetch and render recruitment requests
         async function fetchRecruitmentRequests() {
             try {
-                const res = await fetch('https://bendik-pharmacy-consultancy.onrender.com/api/recruitment-requests', {
+                const res = await fetch('/api/recruitment-requests', {
                     headers: { 'Authorization': 'Bearer ' + token }
                 });
                 if (res.status === 401) {
@@ -3005,7 +3005,7 @@
 
         async function fetchNurseJobApplications() {
             try {
-                const res = await fetch('https://bendik-pharmacy-consultancy.onrender.com/api/nurse-job-applications', {
+                const res = await fetch('/api/nurse-job-applications', {
                     headers: { 'Authorization': 'Bearer ' + token }
                 });
                 if (res.status === 401) {
@@ -3044,7 +3044,7 @@
 
         async function fetchNurseRecruitmentRequests() {
             try {
-                const res = await fetch('https://bendik-pharmacy-consultancy.onrender.com/api/nurse-recruitment-requests', {
+                const res = await fetch('/api/nurse-recruitment-requests', {
                     headers: { 'Authorization': 'Bearer ' + token }
                 });
                 if (res.status === 401) {
@@ -3083,7 +3083,7 @@
 
         async function fetchClinicPurchaseRequests() {
             try {
-                const res = await fetch('https://bendik-pharmacy-consultancy.onrender.com/api/clinic-purchase-requests', {
+                const res = await fetch('/api/clinic-purchase-requests', {
                     headers: { 'Authorization': 'Bearer ' + token }
                 });
                 if (res.status === 401) {
@@ -3122,7 +3122,7 @@
 
         async function fetchClinicSaleRequests() {
             try {
-                const res = await fetch('https://bendik-pharmacy-consultancy.onrender.com/api/clinic-sale-requests', {
+                const res = await fetch('/api/clinic-sale-requests', {
                     headers: { 'Authorization': 'Bearer ' + token }
                 });
                 if (res.status === 401) {
@@ -3194,7 +3194,7 @@
         async function fetchAnnouncements() {
             try {
                 const token = localStorage.getItem('token');
-                const res = await fetch('https://bendik-pharmacy-consultancy.onrender.com/api/announcements', {
+                const res = await fetch('/api/announcements', {
                     headers: { 'Authorization': 'Bearer ' + token }
                 });
                 if (res.status === 401) {
@@ -3293,8 +3293,8 @@
             try {
                 const id = editingAnnouncementId;
                 const url = id
-                    ? `https://bendik-pharmacy-consultancy.onrender.com/api/announcements/${id}`
-                    : 'https://bendik-pharmacy-consultancy.onrender.com/api/announcements';
+                    ? `/api/announcements/${id}`
+                    : '/api/announcements';
                 const method = id ? 'PUT' : 'POST';
 
                 const res = await fetch(url, {
@@ -3370,7 +3370,7 @@
                 }
 
                 const token = localStorage.getItem('token');
-                const res = await fetch(`https://bendik-pharmacy-consultancy.onrender.com/api/announcements/${normalizedId}`, {
+                const res = await fetch(`/api/announcements/${normalizedId}`, {
                     method: 'DELETE',
                     headers: { 'Authorization': 'Bearer ' + token }
                 });
