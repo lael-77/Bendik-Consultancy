@@ -12,7 +12,7 @@ const useDatabaseSsl = process.env.DB_SSL === 'true';
 function convertMysqlQuery(sql, params = []) {
     let index = 0;
     let converted = sql.replace(/`([^`]+)`/g, '"$1"');
-    converted = converted.replace(/\b([A-Za-z_][a-z0-9]*[A-Z][A-Za-z0-9]*)\b/g, '"$1"');
+    converted = converted.replace(/\b([A-Za-z_][a-z]+[A-Z][A-Za-z0-9]*)\b/g, '"$1"');
     converted = converted.replace(/\?/g, () => `$${++index}`);
     return { sql: converted, params };
 }
