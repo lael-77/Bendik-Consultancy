@@ -13,6 +13,10 @@ function convertMysqlQuery(sql, params = []) {
     let index = 0;
     let converted = sql.replace(/`([^`]+)`/g, '"$1"');
     converted = converted.replace(/\b([A-Za-z_][a-z]+[A-Z][A-Za-z0-9]*)\b/g, '"$1"');
+    if (process.env.DATABASE_URL) {
+        converted = converted.replace(/\bFALSE\b/g, '0');
+        converted = converted.replace(/\bTRUE\b/g, '1');
+    }
     converted = converted.replace(/\?/g, () => `$${++index}`);
     return { sql: converted, params };
 }
@@ -55,6 +59,7 @@ const db = {
 };
 
 // Test database connection
+if (!process.env.DATABASE_URL) {
 db.getConnection()
   .then(connection => {
     console.log('✅ Database connected successfully');
@@ -633,6 +638,7 @@ db.getConnection()
       port: process.env.DB_PORT
     });
   });
+}
 
 
 
