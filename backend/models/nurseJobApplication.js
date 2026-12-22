@@ -34,7 +34,7 @@ async function createNurseJobApplication(db, data) {
         idNumber,
         npcNumber,
         phoneNumber,
-        phoneValue,
+        phone,
         email,
         contactMode,
         position,
