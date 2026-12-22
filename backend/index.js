@@ -32,7 +32,13 @@ async function postgresQuery(sql, params = []) {
     if (!pool) {
         throw new Error('DATABASE_URL is not configured');
     }
-    const converted = convertMysqlQuery(sql, params);
+    const normalizedParams = params.map(value => {
+        if (value === undefined || value === null) return null;
+        if (typeof value === 'string' && value.trim() === '') return null;
+        if (Array.isArray(value)) return value.join(',');
+        return value;
+    });
+    const converted = convertMysqlQuery(sql, normalizedParams);
     const trimmed = converted.sql.trim();
     let querySql = converted.sql;
     if (/^INSERT\s+INTO/i.test(trimmed) && !/\bRETURNING\b/i.test(trimmed)) {
