@@ -49,6 +49,7 @@ async function createClientRequest(db, data) {
         declaration,
         signature
     } = data;
+    const safeOrganizationName = organizationName || 'Not provided';
     
     // Ensure signature has a value
     const signatureValue = signature || fullName || 'Digital Signature';
@@ -58,7 +59,7 @@ async function createClientRequest(db, data) {
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())`,
         [
             fullName,
-            organizationName,
+            safeOrganizationName,
             businessType,
             nationalId,
             tinNumber,

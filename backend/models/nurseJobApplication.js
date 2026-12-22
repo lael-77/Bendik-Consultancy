@@ -34,6 +34,7 @@ async function createNurseJobApplication(db, data) {
         idNumber,
         npcNumber,
         phoneNumber,
+        phoneValue,
         email,
         contactMode,
         position,
@@ -64,7 +65,7 @@ async function createNurseJobApplication(db, data) {
     } = data;
     
     // Map phoneNumber to phone for database compatibility
-    const phone = phoneNumber;
+    const phoneValue = phoneNumber || phone || '';
     
     // Ensure signature has a value
     const signatureValue = signature || fullName || 'Digital Signature';
